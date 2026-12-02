@@ -19,5 +19,7 @@ self-hosted-runner:
     - blacksmith-32vcpu-ubuntu-2404
     - blacksmith-32vcpu-ubuntu-2404-arm
     - blacksmith-32vcpu-windows-2025
+    - windows-latest-16-core-arm
+    - windows-latest-8-core-arm
     # GitHub larger runners still used by matrices not yet migrated.
     - windows-latest-32-arm-core
