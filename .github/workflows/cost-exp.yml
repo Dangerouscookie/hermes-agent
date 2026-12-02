@@ -6,5 +6,9 @@ on:
 permissions:
   contents: read
 jobs:
-  docker:
-    uses: ./.github/workflows/docker.yml
+  os:
+    uses: ./.github/workflows/tests-os.yml
+    with:
+      e2e: false
+      e2e_upgrade: false
+      desktop_updater: true

@@ -83,27 +83,12 @@ jobs:
       matrix:
         include:
           # EXPERIMENT (ci/cost-exp): baseline legs first, then candidate legs.
-          - name: base macOS (1/2) 12v
-            runner: blacksmith-12vcpu-macos-latest
-            marker: macos
-            slice: 1/2
-          - name: base macOS (2/2) 12v
-            runner: blacksmith-12vcpu-macos-latest
-            marker: macos
-            slice: 2/2
-          - name: cand macOS (1/1) 12v
-            runner: blacksmith-12vcpu-macos-latest
-            marker: macos
           - name: base Windows x64 32v w16
             runner: blacksmith-32vcpu-windows-2025
             marker: windows
           - name: cand Windows x64 16v w16
             runner: blacksmith-16vcpu-windows-2025
             marker: windows
-          - name: cand Windows x64 16v w16 sparse
-            runner: blacksmith-16vcpu-windows-2025
-            marker: windows
-            sparse: true
           - name: base arm64 32c (1/2) w16
             runner: windows-latest-32-arm-core
             marker: windows
@@ -111,16 +96,6 @@ jobs:
             slice: 1/2
           - name: base arm64 32c (2/2) w16
             runner: windows-latest-32-arm-core
-            marker: windows
-            timeout: 60
-            slice: 2/2
-          - name: cand arm64 16c (1/2) w16
-            runner: windows-latest-16-core-arm
-            marker: windows
-            timeout: 60
-            slice: 1/2
-          - name: cand arm64 16c (2/2) w16
-            runner: windows-latest-16-core-arm
             marker: windows
             timeout: 60
             slice: 2/2
