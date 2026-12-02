@@ -5,16 +5,6 @@ on:
     branches: [ci/cost-exp]
 permissions:
   contents: read
-  actions: read
 jobs:
-  linux:
-    uses: ./.github/workflows/tests.yml
-    with:
-      e2e: false
-      e2e_upgrade: false
-  os:
-    uses: ./.github/workflows/tests-os.yml
-    with:
-      e2e: false
-      e2e_upgrade: false
-      desktop_updater: false
+  docker:
+    uses: ./.github/workflows/docker.yml

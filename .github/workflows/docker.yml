@@ -142,7 +142,7 @@ jobs:
   # artifacts. No registry push, no signing secrets. The publish phase never
   # rebuilds — it downloads these exact artifacts.
   build:
-    name: Build and test image (${{ matrix.variant }}/${{ matrix.arch }})
+    name: Build and test image (${{ matrix.variant }}/${{ matrix.arch }}/${{ matrix.size }})
     needs: [mode]
     if: >-
       !cancelled() && needs.mode.result == 'success' &&
@@ -156,17 +156,18 @@ jobs:
         # Both are built on a PR so gated-layer failures cannot reach publish.
         arch: [amd64, arm64]
         variant: [slim, desktop]
+        size: ['32', '16']
         include:
           - arch: amd64
-            runner: blacksmith-32vcpu-ubuntu-2404
+            suffix: ''
             platform: linux/amd64
           # arm64 builds on the native arm64 larger runner. A build of
           # linux/arm64 on an x64 host uses emulation.
           - arch: arm64
-            runner: blacksmith-32vcpu-ubuntu-2404-arm
+            suffix: '-arm'
             platform: linux/arm64
 
-    runs-on: ${{ matrix.runner }}
+    runs-on: blacksmith-${{ matrix.size }}vcpu-ubuntu-2404${{ matrix.suffix }}
     timeout-minutes: 45
     steps:
       - name: Checkout code
